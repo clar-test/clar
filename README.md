@@ -17,10 +17,12 @@ straightforward to use.
 
 1. **Initialize test directory**
 
+    Set `CLAR_PATH` to the absolute path of your Clar checkout.
+
     ~~~~ sh
     $ mkdir tests
-    $ cp -r $CLAR_ROOT/clar* tests
-    $ cp $CLAR_ROOT/example/*.c tests
+    $ cp -r $CLAR_PATH/clar* tests
+    $ cp $CLAR_PATH/example/*.c tests
     ~~~~
 
 2. **Write some tests**
@@ -59,7 +61,7 @@ straightforward to use.
     $ cd tests
     $ $CLAR_PATH/generate.py .
     Written `clar.suite` (1 suites)
-    $ gcc -I. clar.c main.c adding.c -o testit
+    $ gcc -I. clar.c main.c adding.c -o testit -lm
     ~~~~
 
 4. **Run the tests**
@@ -173,7 +175,7 @@ testing metadata. The metadata will be written to `clar.suite`, in the same
 folder as all the test suites. This file is included by `clar.c` and so
 must be accessible via `#include` when building the test executable.
 
-    $ gcc -I. clar.c main.c suite1.c test2.c -o run_tests
+    $ gcc -I. clar.c main.c suite1.c test2.c -o run_tests -lm
 
 **Note that the Clar mixer only needs to be ran when adding new tests to a
 suite, in order to regenerate the metadata**. As a result, the `clar.suite`
